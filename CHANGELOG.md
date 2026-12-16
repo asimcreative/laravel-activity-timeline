@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to `asimcreative/laravel-activity-timeline` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+### Added
+
+- `activity_timeline` table migration (publishable) with log name, event, description, subject and causer morphs and JSON properties.
+- `LogsActivity` trait recording `created`, `updated`, `deleted` and `restored` model events. Updates store only the changed attributes with their old values; updates that change nothing worth logging are skipped.
+- Global ignore list, per-model `$activityIgnore`, `$activityOnly`, `$activityEvents` and `$activityLog`, and automatic skipping of `$hidden` attributes.
+- Causer taken from the signed-in user of a configurable guard, or set by hand.
+- Custom events through `$model->logActivity()` and the fluent `activity()` helper.
+- `CausesActivity` trait for user models.
+- `Timeline` query API: filter by subject, subject type, causer, event, log name and dates; newest or oldest first; limit, paginate and group by date.
+- `<x-activity-timeline>` Blade component with day groups, before/after tables and optional built-in CSS.
+- `ActivityTimeline` facade with `enable()`, `disable()` and `withoutLogging()`.
+- `activity:prune` command with `--days`, `--log`, `--chunk` and `--pretend`.
+- Support for Laravel 12 and 13 on PHP 8.2+.
