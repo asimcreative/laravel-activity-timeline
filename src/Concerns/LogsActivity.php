@@ -178,7 +178,9 @@ trait LogsActivity
             return [[], []];
         }
 
-        $previous = $this->getPrevious();
+        // getPrevious() only exists in newer Laravel 12 releases. Inside the
+        // "updated" event the raw original still holds the old values.
+        $previous = method_exists($this, 'getPrevious') ? $this->getPrevious() : $this->getRawOriginal();
         $old = [];
 
         foreach (array_keys($changed) as $attribute) {

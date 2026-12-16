@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-activity-timeline` are documented i
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.2 - 2026-12-16
+
+### Fixed
+
+- Logging an `updated` event crashed on early Laravel 12 releases (tested on 12.0.1) with "Call to undefined method getPrevious()", because `Model::getPrevious()` only exists in later 12.x releases. The trait now falls back to the raw original values, which still hold the old values while the `updated` event runs. Found by running the suite with `composer update --prefer-lowest` against Laravel 12.0.1, where 8 tests failed before this fix and all 39 pass after it.
+
 ## 1.0.1 - 2026-12-16
 
 ### Fixed
