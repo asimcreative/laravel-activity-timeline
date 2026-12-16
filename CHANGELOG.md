@@ -4,6 +4,17 @@ All notable changes to `asimcreative/laravel-activity-timeline` are documented i
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Fixed
+
+- `composer test` failed on a fresh clone with "Test directory tests/Unit not found": `phpunit.xml.dist` listed a `tests/Unit` suite, but that folder was empty and so not in the repository. The empty suite is removed.
+
+### Changed
+
+- README: install instructions now add the GitHub repository as a Composer VCS repository first, because the package is not on Packagist yet.
+- README: removed the Packagist version and download badges, which showed "not found".
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
