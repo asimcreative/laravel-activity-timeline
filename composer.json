@@ -1,0 +1,68 @@
+{
+    "name": "asimcreative/laravel-activity-timeline",
+    "description": "Simple Eloquent model activity log for Laravel: record created, updated and deleted events with changed attributes and the causer, log custom events, query a timeline and render it with a Blade component.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "activity-log",
+        "audit-log",
+        "audit-trail",
+        "eloquent",
+        "timeline",
+        "model-history",
+        "blade-component"
+    ],
+    "homepage": "https://github.com/asimcreative/laravel-activity-timeline",
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/asimcreative/laravel-activity-timeline/issues",
+        "source": "https://github.com/asimcreative/laravel-activity-timeline"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/view": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AsimCreative\\ActivityTimeline\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimCreative\\ActivityTimeline\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AsimCreative\\ActivityTimeline\\ActivityTimelineServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
