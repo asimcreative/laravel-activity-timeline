@@ -56,6 +56,7 @@ return [
     'ignore' => [
         'created_at',
         'updated_at',
+        'deleted_at',
         'password',
         'remember_token',
         'two_factor_secret',
