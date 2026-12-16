@@ -1,10 +1,8 @@
 # Laravel Activity Timeline
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/asimcreative/laravel-activity-timeline.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-activity-timeline)
-[![PHP Version](https://img.shields.io/packagist/php-v/asimcreative/laravel-activity-timeline.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-activity-timeline)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-activity-timeline.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-activity-timeline)
-[![License](https://img.shields.io/packagist/l/asimcreative/laravel-activity-timeline.svg?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
 A simple activity log and audit trail for Laravel Eloquent models: record who created, updated or deleted what (with the changed attributes), log your own events, query the history with a small Timeline API and show it with a ready-made Blade timeline component.
 
@@ -38,8 +36,11 @@ activity()->on($post)->event('shared')->log('Shared on WhatsApp');
 
 ## Installation
 
+Not on Packagist yet, so Composer installs it straight from GitHub.
+
 ```bash
-composer require asimcreative/laravel-activity-timeline
+composer config repositories.laravel-activity-timeline vcs https://github.com/asimcreative/laravel-activity-timeline
+composer require asimcreative/laravel-activity-timeline:^1.0
 ```
 
 Publish and run the migration:
