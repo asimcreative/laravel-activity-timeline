@@ -1,5 +1,8 @@
 # Laravel Activity Timeline
 
+[![CI](https://github.com/asimcreative/laravel-activity-timeline/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-activity-timeline/actions/workflows/ci.yml)
+[![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-activity-timeline.svg)](https://packagist.org/packages/asimcreative/laravel-activity-timeline)
+[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-activity-timeline.svg)](https://packagist.org/packages/asimcreative/laravel-activity-timeline)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -36,11 +39,8 @@ activity()->on($post)->event('shared')->log('Shared on WhatsApp');
 
 ## Installation
 
-Not on Packagist yet, so Composer installs it straight from GitHub.
-
 ```bash
-composer config repositories.laravel-activity-timeline vcs https://github.com/asimcreative/laravel-activity-timeline
-composer require asimcreative/laravel-activity-timeline:^1.0
+composer require asimcreative/laravel-activity-timeline
 ```
 
 Publish and run the migration:
