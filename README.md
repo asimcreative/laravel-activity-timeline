@@ -1,8 +1,12 @@
-# Laravel Activity Timeline
+# Laravel Activity Timeline: activity log and audit trail for Eloquent models
+
+Laravel Activity Timeline is a free, open-source activity log and audit trail package for Laravel 12 and 13 that records who created, updated or deleted which Eloquent model (with the changed attributes), lets you log your own events, query the history with a small Timeline API and show it with a ready-made Blade timeline component. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![CI](https://github.com/asimcreative/laravel-activity-timeline/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-activity-timeline/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-activity-timeline.svg)](https://packagist.org/packages/asimcreative/laravel-activity-timeline) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-activity-timeline.svg)](https://packagist.org/packages/asimcreative/laravel-activity-timeline) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net) [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
-A simple activity log and audit trail for Laravel Eloquent models: record who created, updated or deleted what (with the changed attributes), log your own events, query the history with a small Timeline API and show it with a ready-made Blade timeline component.
+```bash
+composer require asimcreative/laravel-activity-timeline
+```
 
 ```php
 class Post extends Model
@@ -244,15 +248,33 @@ Schedule::command('activity:prune')->daily();
 
 ## FAQ
 
-**How is this different from spatie/laravel-activitylog?** It is deliberately smaller: one trait, one table, one helper, plus a timeline query API and a Blade component out of the box. If you need batch UUIDs, per-attribute logging options and deep customisation, the Spatie package is the better pick.
+### Is Laravel Activity Timeline free?
 
-**My models use UUID or ULID keys.** The migration uses `nullableMorphs()`, which follows Laravel's default morph key type. Call `Schema::morphUsingUuids()` (or `morphUsingUlids()`) in a service provider before running the migration, or edit the published migration.
+Yes. It is open source under the MIT License and installs from Packagist with `composer require asimcreative/laravel-activity-timeline`.
 
-**Are passwords or tokens ever stored?** Not by default: `password`, `remember_token` and the two-factor columns are in the global ignore list, and anything in a model's `$hidden` array is skipped while `ignore_hidden` is on.
+### Which Laravel and PHP versions are supported?
 
-**Does `Model::query()->update()` get logged?** No. Mass updates and deletes run in the database without loading models, so Eloquent fires no events. The same is true for `saveQuietly()` and `withoutEvents()`.
+Laravel 12 and 13 on PHP 8.2 or newer. CI runs the tests on PHP 8.2, 8.3 and 8.4 with Laravel 12, on PHP 8.3 and 8.4 with Laravel 13, and once with the lowest allowed dependency versions.
 
-**Can I use my own Activity model?** Yes. Extend `AsimCreative\ActivityTimeline\Models\Activity` and set its class in the `model` config option.
+### How is this different from spatie/laravel-activitylog?
+
+It is deliberately smaller: one trait, one table, one helper, plus a timeline query API and a Blade component out of the box. If you need batch UUIDs, per-attribute logging options and deep customisation, the Spatie package is the better pick.
+
+### Are passwords or tokens ever stored in the activity log?
+
+Not by default: `password`, `remember_token` and the two-factor columns are in the global ignore list, and anything in a model's `$hidden` array is skipped while `ignore_hidden` is on.
+
+### Does `Model::query()->update()` get logged?
+
+No. Mass updates and deletes run in the database without loading models, so Eloquent fires no events. The same is true for `saveQuietly()` and `withoutEvents()`.
+
+### Does it work with UUID or ULID primary keys?
+
+Yes. The migration uses `nullableMorphs()`, which follows Laravel's default morph key type. Call `Schema::morphUsingUuids()` (or `morphUsingUlids()`) in a service provider before running the migration, or edit the published migration.
+
+### Can I use my own Activity model?
+
+Yes. Extend `AsimCreative\ActivityTimeline\Models\Activity` and set its class in the `model` config option.
 
 ## Testing
 
