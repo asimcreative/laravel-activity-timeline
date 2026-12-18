@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-activity-timeline` are documented i
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Security
+
+- With `ignore_hidden` on (the default), attributes left out of a model's `$visible` list are no longer logged. Before, only `$hidden` was respected, so a model that protects its columns with `$visible` instead had every other column, such as API tokens, written to `activity_timeline.properties`.
+
 ## 1.0.2 - 2026-12-16
 
 ### Fixed

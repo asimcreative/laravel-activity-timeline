@@ -8,6 +8,7 @@ use AsimCreative\ActivityTimeline\Facades\ActivityTimeline;
 use AsimCreative\ActivityTimeline\Models\Activity;
 use AsimCreative\ActivityTimeline\Tests\Fixtures\Comment;
 use AsimCreative\ActivityTimeline\Tests\Fixtures\Post;
+use AsimCreative\ActivityTimeline\Tests\Fixtures\Profile;
 use AsimCreative\ActivityTimeline\Tests\Fixtures\User;
 use AsimCreative\ActivityTimeline\Tests\TestCase;
 
@@ -54,6 +55,31 @@ final class LogsActivityTest extends TestCase
         $this->assertArrayNotHasKey('views', $values);
         $this->assertArrayNotHasKey('created_at', $values);
         $this->assertArrayNotHasKey('updated_at', $values);
+    }
+
+    public function test_attributes_outside_visible_are_not_stored(): void
+    {
+        $profile = Profile::create(['title' => 'Hello', 'secret' => 'hunter2', 'views' => 3]);
+        $profile->update(['secret' => 'changed']);
+        $profile->update(['title' => 'Hello world', 'secret' => 'changed again']);
+
+        $activities = $profile->activities()->get();
+
+        $this->assertSame(['updated', 'created'], $activities->pluck('event')->all());
+        $this->assertSame(['title' => 'Hello world'], $activities[0]->newValues());
+        $this->assertSame(['title' => 'Hello'], $activities[0]->oldValues());
+        $this->assertArrayHasKey('title', $activities[1]->newValues());
+        $this->assertArrayNotHasKey('secret', $activities[1]->newValues());
+        $this->assertArrayNotHasKey('views', $activities[1]->newValues());
+    }
+
+    public function test_visible_is_ignored_when_ignore_hidden_is_off(): void
+    {
+        config(['activity-timeline.ignore_hidden' => false]);
+
+        Profile::create(['title' => 'Hello', 'secret' => 'hunter2']);
+
+        $this->assertSame('hunter2', Activity::query()->sole()->newValues()['secret']);
     }
 
     public function test_an_update_touching_only_ignored_attributes_is_not_recorded(): void

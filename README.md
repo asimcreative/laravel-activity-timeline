@@ -28,7 +28,7 @@ activity()->on($post)->event('shared')->log('Shared on WhatsApp');
 
 - `LogsActivity` trait records `created`, `updated`, `deleted` and `restored` model events
 - Updates store **only the changed attributes**, with old and new values; no-op saves are skipped
-- Global ignore list (timestamps, password, remember token) plus per-model `$activityIgnore` / `$activityOnly`; `$hidden` attributes are skipped by default
+- Global ignore list (timestamps, password, remember token) plus per-model `$activityIgnore` / `$activityOnly`; `$hidden` attributes (and attributes left out of `$visible`) are skipped by default
 - The signed-in user is saved as the causer (any guard), or pass one yourself
 - Custom events: `$post->logActivity('published')` or the fluent `activity()` helper
 - `Timeline` query API: by subject, causer, event, log name, date range; group by day; paginate
@@ -262,7 +262,7 @@ It is deliberately smaller: one trait, one table, one helper, plus a timeline qu
 
 ### Are passwords or tokens ever stored in the activity log?
 
-Not by default: `password`, `remember_token` and the two-factor columns are in the global ignore list, and anything in a model's `$hidden` array is skipped while `ignore_hidden` is on.
+Not by default: `password`, `remember_token` and the two-factor columns are in the global ignore list, and anything a model hides from `toArray()` is skipped while `ignore_hidden` is on: attributes in `$hidden`, and, for models that use `$visible`, every attribute not listed there.
 
 ### Does `Model::query()->update()` get logged?
 

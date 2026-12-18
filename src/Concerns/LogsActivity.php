@@ -202,8 +202,13 @@ trait LogsActivity
 
         $ignored = [...$logger->globallyIgnored(), ...$this->activityIgnoredAttributes()];
 
+        // Models can hide attributes with $hidden, or by listing the safe
+        // ones in $visible (everything else is hidden, as in toArray()).
+        $visible = [];
+
         if ($logger->ignoresHiddenAttributes()) {
             $ignored = [...$ignored, ...$this->getHidden()];
+            $visible = $this->getVisible();
         }
 
         $only = $this->activityOnlyAttributes();
@@ -211,6 +216,10 @@ trait LogsActivity
 
         foreach ($values as $attribute => $value) {
             if (in_array($attribute, $ignored, true)) {
+                continue;
+            }
+
+            if ($visible !== [] && ! in_array($attribute, $visible, true)) {
                 continue;
             }
 
