@@ -63,7 +63,8 @@ return [
         'two_factor_recovery_codes',
     ],
 
-    // Also skip attributes listed in a model's $hidden array.
+    // Also skip attributes a model hides from toArray(): those in $hidden,
+    // and, when the model uses $visible, every attribute not listed there.
     'ignore_hidden' => true,
 
     /*
