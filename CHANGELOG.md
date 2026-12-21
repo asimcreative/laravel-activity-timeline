@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 
 - `Timeline::until()` and `between()` with an end date without a time, such as `between('2026-12-01', '2026-12-31')`, stopped at midnight at the start of that day, so its entries were missing. The whole end day is now included.
+- Creating, updating or deleting a model with a binary column, such as a `BINARY(16)` UUID, threw a `JsonEncodingException` ("Malformed UTF-8 characters") while the entry was written. Such values are now logged as `(binary, 16 bytes)`.
 
 ## 1.0.2 - 2026-12-16
 

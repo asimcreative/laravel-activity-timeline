@@ -236,6 +236,9 @@ trait LogsActivity
     protected function activityValue(mixed $value): mixed
     {
         return match (true) {
+            // Binary columns (a BINARY(16) UUID, a hash) cannot be stored in
+            // the JSON properties; without this the model save would fail.
+            is_string($value) && ! mb_check_encoding($value, 'UTF-8') => sprintf('(binary, %d bytes)', strlen($value)),
             $value === null, is_scalar($value), is_array($value) => $value,
             $value instanceof DateTimeInterface => $value->format(DateTimeInterface::ATOM),
             $value instanceof BackedEnum => $value->value,

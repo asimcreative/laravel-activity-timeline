@@ -172,6 +172,18 @@ final class LogsActivityTest extends TestCase
         $this->assertSame(1, $user->causedActivities()->count());
     }
 
+    public function test_a_binary_value_does_not_stop_the_model_from_saving(): void
+    {
+        $post = Post::create(['title' => 'Hello', 'status' => hex2bin('ff00c3288a91')]);
+        $post->update(['status' => 'draft']);
+
+        $this->assertSame('draft', $post->fresh()->status);
+
+        [$created, $updated] = Activity::query()->oldest('id')->get()->all();
+        $this->assertSame('(binary, 6 bytes)', $created->newValues()['status']);
+        $this->assertSame(['old' => '(binary, 6 bytes)', 'new' => 'draft'], $updated->attributeChanges()['status']);
+    }
+
     public function test_without_a_user_the_causer_is_empty(): void
     {
         $post = Post::create(['title' => 'Hello']);
