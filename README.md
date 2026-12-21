@@ -176,6 +176,8 @@ $order->activities;            // MorphMany relation, newest first
 $order->timeline()->first();   // shortcut for Timeline::for($order)
 ```
 
+Both ends of a date range are included. An end date without a time (`until('2026-12-31')`) covers that whole day; with a time or a date object it is that exact moment.
+
 The `subject` and `causer` relations are eager loaded.
 
 Reading one entry:

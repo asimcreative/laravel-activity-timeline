@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - With `ignore_hidden` on (the default), attributes left out of a model's `$visible` list are no longer logged. Before, only `$hidden` was respected, so a model that protects its columns with `$visible` instead had every other column, such as API tokens, written to `activity_timeline.properties`.
 
+### Fixed
+
+- `Timeline::until()` and `between()` with an end date without a time, such as `between('2026-12-01', '2026-12-31')`, stopped at midnight at the start of that day, so its entries were missing. The whole end day is now included.
+
 ## 1.0.2 - 2026-12-16
 
 ### Fixed

@@ -49,6 +49,23 @@ final class TimelineTest extends TestCase
         $this->assertSame(2, $post->timeline()->count());
     }
 
+    public function test_an_end_date_without_a_time_includes_that_whole_day(): void
+    {
+        foreach (['2026-11-30 23:59:59', '2026-12-01 00:00:00', '2026-12-31 18:30:00', '2027-01-01 00:00:00'] as $time) {
+            Carbon::setTestNow($time);
+            activity()->event('note')->log($time);
+        }
+
+        $descriptions = static fn (Timeline $timeline): array => $timeline->oldestFirst()->get()->pluck('description')->all();
+
+        $this->assertSame(['2026-12-01 00:00:00', '2026-12-31 18:30:00'], $descriptions(Timeline::query()->between('2026-12-01', '2026-12-31')));
+        $this->assertSame(['2026-11-30 23:59:59'], $descriptions(Timeline::query()->until('2026-11-30')));
+
+        // With a time, or a date object, the end is that exact moment.
+        $this->assertCount(2, $descriptions(Timeline::query()->until('2026-12-31 18:29:59')));
+        $this->assertCount(2, $descriptions(Timeline::query()->until(Carbon::parse('2026-12-31'))));
+    }
+
     public function test_filters_by_causer_event_and_log(): void
     {
         $this->actingAs($this->asim);
