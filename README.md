@@ -121,6 +121,8 @@ What gets stored:
 | `deleted` | - | every logged attribute at the time of deletion |
 | `restored` | - | - |
 
+Binary values, such as a `BINARY(16)` UUID, are stored as a note like `(binary, 16 bytes)`, because JSON cannot hold them.
+
 An update that only touches ignored attributes (for example `updated_at` or `views`) is not recorded at all. Restoring a soft-deleted model is recorded once, as `restored`.
 
 Every property has a matching method you can override instead: `activityIgnoredAttributes()`, `activityOnlyAttributes()`, `activityEvents()` and `activityLogName()`.
