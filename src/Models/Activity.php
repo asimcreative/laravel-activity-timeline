@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
@@ -124,6 +125,9 @@ class Activity extends Model
     }
 
     /**
+     * Both ends are included. An end date without a time ("2026-12-31")
+     * covers that whole day, not only its first second.
+     *
      * @param  Builder<static>  $query
      */
     public function scopeBetween(Builder $query, DateTimeInterface|string|null $from, DateTimeInterface|string|null $until = null): void
@@ -132,7 +136,9 @@ class Activity extends Model
             $query->where('created_at', '>=', $from);
         }
 
-        if ($until !== null) {
+        if (is_string($until) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $until) === 1) {
+            $query->where('created_at', '<', Date::parse($until)->addDay());
+        } elseif ($until !== null) {
             $query->where('created_at', '<=', $until);
         }
     }
