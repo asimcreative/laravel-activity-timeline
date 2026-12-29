@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-activity-timeline` are documented i
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `Timeline::count()` ignored `latest($limit)` and returned the total number of matching entries, so `latest(5)->count()` could be larger than the 5 entries `get()` returns. It now stops at the limit.
+
 ## 1.0.3 - 2026-12-21
 
 ### Security

@@ -135,6 +135,20 @@ final class TimelineTest extends TestCase
         $this->assertSame(1, Timeline::for($post)->tap(fn ($query) => $query->where('event', 'created'))->count());
     }
 
+    public function test_count_respects_latest_limit(): void
+    {
+        $post = Post::create(['title' => 'A']);
+
+        foreach (['B', 'C', 'D'] as $title) {
+            $post->update(['title' => $title]);
+        }
+
+        $this->assertSame(4, Timeline::for($post)->count());
+        $this->assertSame(2, Timeline::for($post)->latest(2)->count());
+        $this->assertSame(4, Timeline::for($post)->latest(10)->count());
+        $this->assertSame(2, Timeline::for($post)->latest(2)->get()->count());
+    }
+
     public function test_subject_and_causer_are_eager_loaded(): void
     {
         $this->actingAs($this->asim);

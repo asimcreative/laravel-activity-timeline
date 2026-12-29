@@ -164,7 +164,11 @@ final class Timeline
 
     public function count(): int
     {
-        return (clone $this->query)->count();
+        $total = (clone $this->query)->count();
+        $limit = $this->query->getQuery()->limit;
+
+        // A SQL COUNT ignores LIMIT, so apply latest() by hand to match get().
+        return $limit === null ? $total : min($total, max(0, $limit));
     }
 
     public function paginate(int $perPage = 20, string $pageName = 'page', ?int $page = null): LengthAwarePaginator
